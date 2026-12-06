@@ -456,13 +456,13 @@ static NSString *ProbePairs(NSData *data, NSUInteger start, NSUInteger maxPairs)
     NSMutableData *item = [NSMutableData data];
     PBAppendVarintField(item, 1, exptId);   // exptId
     PBAppendVarintField(item, 2, 0);        // groupId
-    PBAppendVarintField(item, 3, 0);        // exptSeq
+    PBAppendVarintField(item, 3, 1);        // exptSeq = 1（真实下发条目非 0，0 可能被当作未赋值）
     PBAppendVarintField(item, 4, 0);        // startTimeSec = 0（立即生效）
     PBAppendVarintField(item, 5, 0);        // endTimeSec = 0（永不过期）
     PBAppendBytesField(item, 6, args);      // exptArgs = {key: value}
-    PBAppendVarintField(item, 7, 0);        // exptType
+    PBAppendVarintField(item, 7, 4);        // exptType = 4（与真实下发一致）
     PBAppendVarintField(item, 8, 0);        // subType
-    PBAppendVarintField(item, 10, 0);       // fromSystem = 0（非系统实验，走 app 实验路径）
+    PBAppendVarintField(item, 10, 1);       // fromSystem = 1（与真实下发一致，走系统实验路径）
     PBAppendVarintField(item, 11, 0);       // bucketSrc
     PBAppendVarintField(item, 13, 0);       // useFlag = 0
     return item;
